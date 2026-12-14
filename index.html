@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Consumer Data Analysis - NEA Dharan DCS</title>
+  <title>Consumer Data Analysis</title>
   <style>
     :root {
       --primary: #163360;
@@ -15,7 +15,7 @@
       --text-muted: #5c6f87;
     }
 
-    * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -910,21 +910,18 @@
     return String(name || "").replace(/^(mr\.|mrs\.|m\/s\.|mr|mrs|m\/s)/i, '').trim();
   }
 
-  
+  // पूरा शब्द (Exact Word) मात्र मिल्ने गरी जाँच्ने (जस्तै: uma खोज्दा kumar नआउने)
   function matchesNameWords(fullName, query) {
     if (!fullName || !query) return false;
     let cleanedFull = cleanName(fullName).toLowerCase();
     let cleanedQuery = cleanName(query).toLowerCase();
     if (!cleanedQuery) return false;
 
-    
-    let queryTokens = cleanedQuery.split(/\s+/).filter(Boolean);
+    let queryTokens = cleanedQuery.split(/[\s.,/-]+/).filter(Boolean);
     let nameWords = cleanedFull.split(/[\s.,/-]+/).filter(Boolean);
 
-    
     return queryTokens.every(qWord =>
-      nameWords.some(nWord => nWord.startsWith(qWord) || nWord.includes(qWord)) ||
-      cleanedFull.includes(qWord)
+      nameWords.some(nWord => nWord === qWord)
     );
   }
 
