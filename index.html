@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Consumer Data Analysis - NEA Dharan DCS</title>
+  <title>Consumer Data Analysis</title>
   <style>
     :root {
       --primary: #163360;
@@ -28,7 +28,7 @@
       overflow-x: hidden;
     }
 
-    /* TOP STICKY HEADER */
+    
     .header {
       position: sticky;
       top: 0;
@@ -61,7 +61,7 @@
       flex-shrink: 0;
     }
 
-    /* SIGNAL LIGHT (Red / Orange / Green) */
+    
     .status-led {
       width: 14px;
       height: 14px;
@@ -84,7 +84,7 @@
       to   { opacity: 1;    transform: scale(1.08); }
     }
 
-    /* प्रष्ट देखिने चम्किलो रातो HOME बटन */
+    
     .home {
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
       color: #ffffff;
@@ -104,7 +104,7 @@
       transform: scale(1.04);
     }
 
-    /* HERO SEARCH SECTION */
+    
     .hero-search-section {
       max-width: 820px;
       margin: 18px auto 12px;
@@ -314,7 +314,7 @@
     .blinking { animation: blink 1.3s infinite; color: #c0392b; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    /* MINI MENU BAR */
+    
     .mini-menu-strip {
       max-width: 780px;
       margin: 12px auto 18px;
@@ -359,7 +359,7 @@
     }
     .mini-btn img { width: 18px; height: 18px; object-fit: contain; }
 
-    /* ACTIVE SUB-MENU BAR WITH RED CLOSE/BACK BUTTON */
+    
     .selectedMenu {
       display: none;
       padding: 10px 16px;
@@ -383,7 +383,7 @@
       border: 1px solid #bfd0e6;
     }
 
-    /* चम्किलो रातो CLOSE / BACK बटन */
+    
     .btn-red-close {
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%) !important;
       color: #ffffff !important;
@@ -433,7 +433,7 @@
       box-shadow: 0 0 0 2px rgba(49, 95, 163, 0.15);
     }
 
-    /* MULTI-SELECT STAFF DROPDOWN */
+    
     .staff-dropdown {
       position: relative;
       display: inline-block;
@@ -625,7 +625,7 @@
       color: #6d4c00;
     }
 
-    /* MODAL POPUP */
+    
     .modal-overlay {
       display: none;
       position: fixed;
@@ -668,7 +668,7 @@
     }
     .modal-close:hover { background: #991b1b; }
 
-    /* MOBILE SCREEN RESPONSIVE DESIGN */
+    
     @media (max-width: 680px) {
       .header {
         padding: 8px 10px;
@@ -816,7 +816,7 @@
 </head>
 <body>
 
-  <!-- TOP HEADER WITH RED HOME BUTTON -->
+  
   <div class="header">
     <img src="nea.png" class="logo-sm" onerror="this.src='resil.png'; this.onerror=null;">
     <div class="title">
@@ -829,7 +829,7 @@
     </div>
   </div>
 
-  <!-- HERO SEARCH & COLORFUL CARDS -->
+  
   <div class="hero-search-section" id="heroSection">
     <div class="search-banner-card">
       <div class="banner-top">
@@ -867,7 +867,7 @@
       </div>
     </div>
 
-    <!-- MINI MENU BAR UNDER CARD -->
+    
     <div class="mini-menu-strip" id="bottomMiniMenu">
       <div class="mini-menu-title">👇 थप विवरण तथा रिपोर्ट हेर्न तलकाे मेनुमा क्लिक गरी हेर्नुहोस् !!!</div>
       <button type="button" class="mini-btn" id="miniBtn_payment" onclick="openMenu('payment', '💳 Payment')">
@@ -888,10 +888,10 @@
     </div>
   </div>
 
-  <!-- ACTIVE SUB-MENU BAR WITH RED CLOSE / BACK BUTTON -->
+  
   <div class="selectedMenu" id="selectedMenu"></div>
 
-  <!-- 1. PAYMENT & HISTORY SEARCH PANEL -->
+  
   <div class="panel" id="searchPanel">
     <div class="panel-row">
       <label class="lbl">ID:</label>
@@ -901,12 +901,12 @@
       <label class="lbl">File Date:</label>
       <select id="searchFileDateSelect"><option value="">-- All Dates --</option></select>
       <button onclick="searchData()">🔍 Search</button>
-      <button type="button" id="addPaymentBtn" class="btn-add-pay" onclick="addConsumerToPaymentList()" style="display:none;">➕ Add to List (धेरै जना जोड्नुहोस्)</button>
+      <button type="button" id="addPaymentBtn" class="btn-add-pay" onclick="addConsumerToPaymentList()" style="display:none;">➕ Add to List</button>
       <button class="btn-clear" onclick="clearSearchInputs()">✖ Clear</button>
     </div>
   </div>
 
-  <!-- 2. RDG REPORT & STATUS PANEL -->
+  
   <div class="panel" id="reportPanel">
     <div class="panel-row">
       <label class="lbl">Area:</label> <select id="areaSelect"></select>
@@ -931,7 +931,7 @@
     </div>
   </div>
 
-  <!-- 3. DUE & DISCONNECTION REPORT PANEL -->
+  
   <div class="panel" id="dueReportPanel">
     <div style="margin-bottom:10px; font-weight:700; color:var(--primary); font-size:14px;">
       📋 Due & Disconnection Consumer Report
@@ -1017,10 +1017,10 @@
     </div>
   </div>
 
-  <!-- OUTPUT AREA -->
+  
   <div id="output"></div>
 
-  <!-- MODAL POPUP FOR LENS ICON -->
+  
   <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1062,7 +1062,7 @@
   let paymentBatchList = [];
   let activeCardConsumer = { scno: "", id: "" };
 
-  // सानो पज (Yield) ताकि Online Editor वा मोबाइलमा ठूलो CSV पढ्दा 400ms लुप सीमा ननाघोस्
+ 
   function yieldToBrowser() {
     return new Promise(resolve => setTimeout(resolve, 0));
   }
@@ -1490,7 +1490,7 @@
     return { pct: 0, label: "0%", amount: 0, isRebate: false };
   }
 
-  // ठूलो CSV फाइललाई साना टुक्रामा (Chunked) पार्स गर्ने ताकि 400ms लुप एरर कहिल्यै नआओस्
+  
   async function parseCsvWithHeaderAsync(csvText) {
     let lines = csvText.split(/\r?\n/);
     let headers = [];
@@ -1742,9 +1742,7 @@
     return true;
   }
 
-  // =========================================================================
-  // DUE REPORT & DISCONNECTION CONSUMER REPORT
-  // =========================================================================
+  
   function generateDueReport(isDisconnection) {
     currentIsDisconnection = isDisconnection;
     let selectedFileDate = document.getElementById("dueFileDateSelect").value;
@@ -2433,9 +2431,7 @@
     currentIsDisconnection = false;
   }
 
-  // =========================================================================
-  // PAYMENT & HISTORY SEARCH
-  // =========================================================================
+  
   function clearSearchInputs() {
     document.getElementById("idSearch").value = "";
     document.getElementById("scnoSearch").value = "";
