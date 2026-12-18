@@ -2564,7 +2564,7 @@
     html.push("</div>");
 
     if (paymentBatchList.length === 0) {
-      html.push("<p>कुनै विवरण भेटिएन।</p></div>");
+      html.push("<p>कुनै विवरण भेटिएन। कारण यो हुन सक्छ (नयाँ ग्राहक भए पहिलो रिडिङ्ग हुन बाकि,ला.का. मा रहेको) ।</p></div>");
       document.getElementById("output").innerHTML = html.join("");
       return;
     }
@@ -2729,7 +2729,7 @@
         }
       }
       if (matchCount === 0) {
-        html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन।</p></div>"];
+        html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन।  कारण यो हुन सक्छ नयाँ ग्राहक भए पहिलो रिडिङ्ग हुन बाकि रहेको ।</p></div>"];
       }
     }
 
