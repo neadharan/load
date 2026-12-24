@@ -28,7 +28,6 @@
       overflow-x: hidden;
     }
 
-    
     .header {
       position: sticky;
       top: 0;
@@ -61,7 +60,6 @@
       flex-shrink: 0;
     }
 
-    
     .status-led {
       width: 14px;
       height: 14px;
@@ -84,7 +82,6 @@
       to   { opacity: 1;    transform: scale(1.08); }
     }
 
-    
     .home {
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
       color: #ffffff;
@@ -104,7 +101,6 @@
       transform: scale(1.04);
     }
 
-    
     .hero-search-section {
       max-width: 820px;
       margin: 18px auto 12px;
@@ -314,7 +310,6 @@
     .blinking { animation: blink 1.3s infinite; color: #c0392b; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-    /* MINI MENU BAR */
     .mini-menu-strip {
       max-width: 780px;
       margin: 12px auto 18px;
@@ -359,7 +354,6 @@
     }
     .mini-btn img { width: 18px; height: 18px; object-fit: contain; }
 
-    
     .selectedMenu {
       display: none;
       padding: 10px 16px;
@@ -432,7 +426,6 @@
       box-shadow: 0 0 0 2px rgba(49, 95, 163, 0.15);
     }
 
-    
     .staff-dropdown {
       position: relative;
       display: inline-block;
@@ -554,32 +547,120 @@
       border-radius: 4px;
     }
 
-    .hist-card {
-      background: white;
+    /* PHOTO-MATCHED HISTORY SHEET STYLES */
+    .hist-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 10px 16px 4px;
+      gap: 8px;
+    }
+    .hist-detail-sheet {
+      background: #ffffff;
       margin: 12px 16px;
       padding: 14px 16px;
-      border-radius: 10px;
-      border-left: 5px solid var(--primary-light);
+      border: 1px solid #c9d8eb;
+      border-radius: 6px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       text-align: left;
+      font-family: 'Courier New', Courier, monospace;
+      color: #111827;
     }
-    .card-grid {
+    .hist-office-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #dbeafe;
+    }
+    .hist-office-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #163360;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .hist-office-title {
+      flex: 1;
+      text-align: center;
+      font-family: 'Courier New', Courier, monospace;
+      line-height: 1.45;
+      color: #111827;
+    }
+    .hist-office-title .o-main { font-size: 14px; font-weight: 700; letter-spacing: 0.6px; }
+    .hist-office-title .o-sub  { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+    .hist-office-title .o-ph   { font-size: 12.5px; font-weight: 600; }
+
+    .hist-top-info {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 2.1fr 1.2fr 1.2fr 1.2fr;
       gap: 8px 14px;
-      margin-top: 12px;
+      margin-bottom: 12px;
       font-size: 13.5px;
     }
-    .card-item {
-      background: #f8fafd;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border: 1px solid #e2eaf4;
+    .hist-top-info .h-lbl {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #1f2937;
+      margin-bottom: 2px;
     }
-    .card-item.highlight-phone {
-      background: #eef7f1;
-      border-color: #b7dfc5;
-      color: #145230;
+    .hist-top-info .h-val {
+      font-size: 13.5px;
+      color: #111827;
+      word-break: break-word;
+    }
+    .hist-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .hist-photo-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12.5px;
+      table-layout: fixed;
+    }
+    .hist-photo-table th {
+      background: #dbeafe !important;
+      color: #0f172a !important;
+      border: none;
+      border-bottom: 1px solid #bfdbfe;
+      padding: 6px 5px;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-photo-table th:first-child,
+    .hist-photo-table th:nth-child(2),
+    .hist-photo-table th:last-child {
+      text-align: left;
+    }
+    .hist-photo-table td {
+      border: none;
+      padding: 5px 5px;
+      text-align: right;
+      background: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-photo-table td:first-child,
+    .hist-photo-table td:nth-child(2),
+    .hist-photo-table td.st-col {
+      text-align: left;
+    }
+    .hist-photo-table.tod-table {
+      min-width: 1080px;
+    }
+    .hist-photo-table tr:hover td {
+      background: #f1f5f9;
     }
 
     .badge-date {
@@ -624,7 +705,6 @@
       color: #6d4c00;
     }
 
-    /* MODAL POPUP */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -667,7 +747,6 @@
     }
     .modal-close:hover { background: #991b1b; }
 
-    
     #resealingSection { display:none; background:#f4f6f9; margin:12px 16px; padding:14px; border-radius:10px; border:1px solid #d2ddec; }
     #resealingSection .rs-header { display:flex; align-items:center; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
     #resealingSection .rs-header img { height:70px; border-radius:50%; }
@@ -689,7 +768,6 @@
     .rs-edit-grid label { display:flex; flex-direction:column; font-size:12px; font-weight:600; color:#1e4278; gap:3px; }
     .rs-edit-grid input, .rs-edit-grid select { padding:6px; border:1px solid #b8c7da; border-radius:4px; font-size:13px; }
 
-    /* MOBILE SCREEN RESPONSIVE DESIGN */
     @media (max-width: 680px) {
       .header { padding: 8px 10px; gap: 8px; }
       .header .logo-sm { width: 40px; height: 40px; }
@@ -716,18 +794,20 @@
       .mini-menu-title { grid-column: 1 / -1; }
       .mini-btn { width: 100%; padding: 8px 8px; font-size: 12px; }
       .selectedMenu { margin: 0; padding: 10px 12px; }
-      .panel, .table-box, .hist-card, #resealingSection { margin: 10px 10px; padding: 12px; }
+      .panel, .table-box, .hist-detail-sheet, #resealingSection { margin: 10px 10px; padding: 12px; }
+      .hist-toolbar { margin: 8px 10px 4px; }
       .panel-row { flex-direction: column; align-items: stretch; }
       .panel input, .panel select, .panel button, .staff-dropdown { width: 100% !important; max-width: 100% !important; }
-      .card-grid { grid-template-columns: 1fr; }
-      .card-item.highlight-phone { grid-column: auto !important; }
+      .hist-top-info { grid-template-columns: 1fr 1fr; }
     }
 
     @media print {
-      .header, .search-banner-card, .mini-menu-strip, .selectedMenu, .panel, .no-print, .lens-btn, .chk-cell, #printBtn, .match-summary-bar { display: none !important; }
+      .header, .search-banner-card, .mini-menu-strip, .selectedMenu, .panel, .no-print, .lens-btn, .chk-cell, #printBtn, .match-summary-bar, .hist-toolbar { display: none !important; }
       body { background: white; }
       .hero-search-section { margin: 0; padding: 0; }
-      .table-box { margin: 0; padding: 0; border: none; box-shadow: none; }
+      .table-box, .hist-detail-sheet { margin: 0 0 10px 0; padding: 8px; border: none; box-shadow: none; }
+      .hist-photo-table.tod-table { min-width: 0; width: 100%; font-size: 9px; }
+      .hist-photo-table th, .hist-photo-table td { padding: 3px 2px; font-size: 8.5px; }
       table { font-size: 11px; }
       th { background: #e2e8f0 !important; color: black !important; }
     }
@@ -735,7 +815,6 @@
 </head>
 <body>
 
-  
   <div class="header">
     <img src="nea.png" class="logo-sm" onerror="this.src='resil.png'; this.onerror=null;">
     <div class="title">
@@ -748,7 +827,6 @@
     </div>
   </div>
 
-  
   <div class="hero-search-section" id="heroSection">
     <div class="search-banner-card">
       <div class="banner-top">
@@ -786,7 +864,6 @@
       </div>
     </div>
 
-    
     <div class="mini-menu-strip" id="bottomMiniMenu">
       <div class="mini-menu-title">👇 थप विवरण तथा रिपोर्ट हेर्न तलकाे मेनुमा क्लिक गरी हेर्नुहोस् !!!</div>
       <button type="button" class="mini-btn" id="miniBtn_payment" onclick="openMenu('payment', '💳 Payment')">
@@ -807,16 +884,14 @@
     </div>
   </div>
 
-  
   <div class="selectedMenu" id="selectedMenu"></div>
 
-  
   <div class="panel" id="searchPanel">
     <div class="panel-row">
       <label class="lbl">ID:</label>
-      <input type="text" id="idSearch" placeholder="Consumer ID" onkeydown="if(event.key==='Enter') searchData()">
+      <input type="text" id="idSearch" placeholder="Consumer ID" oninput="histLivePairIdScno('id')" onkeydown="if(event.key==='Enter') searchData()">
       <label class="lbl">SCNO:</label>
-      <input type="text" id="scnoSearch" placeholder="001.23.034" onkeydown="if(event.key==='Enter') searchData()">
+      <input type="text" id="scnoSearch" placeholder="001.23.034" oninput="histLivePairIdScno('scno')" onkeydown="if(event.key==='Enter') searchData()">
       <label class="lbl">File Date:</label>
       <select id="searchFileDateSelect"><option value="">-- All Dates --</option></select>
       <button onclick="searchData()">🔍 Search</button>
@@ -825,7 +900,6 @@
     </div>
   </div>
 
-  
   <div class="panel" id="reportPanel">
     <div class="panel-row">
       <label class="lbl">Area:</label> <select id="areaSelect"></select>
@@ -850,7 +924,6 @@
     </div>
   </div>
 
-  
   <div class="panel" id="dueReportPanel">
     <div style="margin-bottom:10px; font-weight:700; color:var(--primary); font-size:14px;">
       📋 Due & Disconnection Consumer Report
@@ -884,8 +957,8 @@
       <label class="lbl">स्थिति (Status):</label>
       <input type="text" id="disconnStatusInput" list="statusOptionsList" value="L" placeholder="Status लेख्नुहोस्" style="width:145px;" onchange="applyGlobalStatusAndDate()">
       <datalist id="statusOptionsList">
-        <option value="लाइन काटिएको">
-        <option value="लाइन काटिने">
+        <option value="लाईन काटिएको">
+        <option value="लाईन काटिने">
         <option value="बाँकी">
         <option value="पुनः जडान">
       </datalist>
@@ -936,10 +1009,10 @@
     </div>
   </div>
 
-  <!-- OUTPUT AREA -->
+  
   <div id="output"></div>
 
-  <!-- REASEALING REPORT -->
+  
   <div id="resealingSection">
     <div class="rs-header">
       <img src="risil.png" alt="Logo" onerror="this.src='resil.png'; this.onerror=null;">
@@ -1009,7 +1082,6 @@
     </div>
   </div>
 
-  
   <div class="modal-overlay" id="rsEditModal">
     <div class="modal-box" style="max-width:820px;">
       <div class="modal-header">
@@ -1044,7 +1116,7 @@
             <option value="25AMP">25AMP</option>
             <option value="32AMP">32AMP</option>
             <option value="KITKAT">KITKAT</option>
-            <option value="DIRECT">DIRECT-BYPASS</option>
+            <option value="DIRECT">BYPASS</option>
           </select>
         </label>
         <label>LOAD_INCREASE_AMP
@@ -1074,7 +1146,6 @@
     </div>
   </div>
 
-  
   <div class="modal-overlay" id="rsAdminPinModal">
     <div class="modal-box" style="max-width:400px;">
       <div class="modal-header">
@@ -1094,7 +1165,6 @@
     </div>
   </div>
 
-  
   <div class="modal-overlay" id="detailModal" onclick="closeModal(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -1570,18 +1640,37 @@
     return { pct: 0, label: "0%", amount: 0, isRebate: false };
   }
 
+  function parseCsvLineSafe(line) {
+    const out = [];
+    let cur = "", inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQuotes = !inQuotes;
+      } else if (ch === "," && !inQuotes) {
+        out.push(cur);
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
   async function parseCsvWithHeaderAsync(csvText) {
     let lines = csvText.split(/\r?\n/);
     let headers = [];
     let rows = [];
     if (lines.length > 0 && lines[0].trim()) {
-      headers = lines[0].split(",").map(h => h.trim());
+      headers = parseCsvLineSafe(lines[0]).map(h => h.trim());
     }
     const CHUNK = 3000;
     for (let i = 1; i < lines.length; i++) {
       let line = lines[i].trim();
       if (line) {
-        rows.push(line.split(","));
+        rows.push(parseCsvLineSafe(line));
       }
       if (i % CHUNK === 0) {
         await yieldToBrowser();
@@ -1840,7 +1929,7 @@
     }
 
     if (!selectedFileDate) {
-      document.getElementById("output").innerHTML = "<div class='table-box'><p>कुनै Payment CSV फाइल उपलब्ध छैन।</p></div>";
+      document.getElementById("output").innerHTML = "<div class='table-box'><p>कुनै Payment Data उपलब्ध छैन।</p></div>";
       return;
     }
 
@@ -1997,7 +2086,7 @@
   function printSelectedReceipts() {
     let checkedRows = currentDueExportRows.filter(r => r.checked);
     if (checkedRows.length === 0) { alert("कृपया रसिद प्रिन्ट गर्नको लागि पहिले ग्राहकको बायाँपट्टिको Check Box मा टिक लगाउनुहोस्।"); return; }
-    let globalStatus = document.getElementById("disconnStatusInput")?.value.trim() || "लाइन काटिएको";
+    let globalStatus = document.getElementById("disconnStatusInput")?.value.trim() || "लाईन काटिएको";
     let typedDate = document.getElementById("disconnDateInput")?.value.trim() || "";
     let fallbackDate = document.getElementById("dueFileDateSelect").value || "";
     const logo = "nea.png";
@@ -2005,7 +2094,7 @@
     checkedRows.forEach((r, i) => {
       let rowStatus = r.statusText || globalStatus;
       let rowDate = typedDate || r.dateText || fallbackDate;
-      html += `<div class="receipt"><div class="header"><div class="header-left"><img src="${logo}" onerror="this.style.display='none'"></div><div class="title">नेपाल बिधुत प्राधिकरण<br>धरान वितरण केन्द्र<br>लाईन काटिएको रसिद</div><div class="date-box">मिति: ${rowDate}</div></div><table><tr><td>ग्राहक नम्बर</td><td><b>${r.scno}</b></td><td>ग्राहकको नाम</td><td><b>${r.name}</b></td></tr><tr><td>ग्राहक आईडी</td><td>${r.id}</td><td>लोड</td><td>${r.load}</td></tr><tr><td>स्थिति (Status)</td><td><b>${rowStatus}</b></td><td>रकम बक्यौता महिना</td><td>${r.singleMonth}</td></tr></table><table><tr><th>बक्यौता विल रकम</th><th>थप दस्तुर (जरिवाना/छुट)</th><th>लाइन जडान रकम</th><th>जम्मा रकम</th></tr><tr><td>${r.dueAmt.toFixed(2)}</td><td>${r.adjAmt.toFixed(2)}</td><td>${r.reconnAmt.toFixed(2)}</td><td><b>${r.total.toFixed(2)}</b></td></tr></table><div class="sign"><div class="left">तयार गर्ने ..........</div><div class="center"> ..........</div><div class="right"> .........</div></div><div class="footer"><b>सुचना तथा जानकारी ........</b><br>१) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेख गरि जानकारी दिईएको ब्यहोरा अनुरोध छ ।<br>२) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ ।<br>३) लाईन काटिएपछी पुनः जडानको लागि <b>Online</b> (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी प्राधिकरणले प्राबिधिक कर्मचारीको अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br></div></div>`;
+      html += `<div class="receipt"><div class="header"><div class="header-left"><img src="${logo}" onerror="this.style.display='none'"></div><div class="title">नेपाल बिधुत प्राधिकरण<br>धरान वितरण केन्द्र<br>लाईन काटिएको रसिद</div><div class="date-box">मिति: ${rowDate}</div></div><table><tr><td>ग्राहक नम्बर</td><td><b>${r.scno}</b></td><td>ग्राहकको नाम</td><td><b>${r.name}</b></td></tr><tr><td>ग्राहक आईडी</td><td>${r.id}</td><td>लोड</td><td>${r.load}</td></tr><tr><td>स्थिति (Status)</td><td><b>${rowStatus}</b></td><td>रकम बक्यौता महिना</td><td>${r.singleMonth}</td></tr></table><table><tr><th>बक्यौता विल रकम</th><th>थप दस्तुर (जरिवाना/छुट)</th><th>लाईन जडान रकम</th><th>जम्मा रकम</th></tr><tr><td>${r.dueAmt.toFixed(2)}</td><td>${r.adjAmt.toFixed(2)}</td><td>${r.reconnAmt.toFixed(2)}</td><td><b>${r.total.toFixed(2)}</b></td></tr></table><div class="sign"><div class="left">तयार गर्ने ..........</div><div class="center"> ..........</div><div class="right"> .........</div></div><div class="footer"><b>सुचना तथा जानकारी ........</b><br>१) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेख गरि जानकारी दिईएको ब्यहोरा अनुरोध छ ।<br>२) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ ।<br>३) लाईन काटिएपछी पुनः जडानको लागि <b>Online</b> (अनलाईन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी प्राधिकरणले प्राबिधिक कर्मचारीको अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br></div></div>`;
       if (i % 3 == 0 || i % 3 == 1) html += `<div class="cut"></div>`;
       if ((i + 1) % 3 == 0 && (i + 1) < checkedRows.length) html += `<div style="page-break-after:always;"></div>`;
     });
@@ -2016,7 +2105,7 @@
   function printSelectedBulkTable() {
     let checkedRows = currentDueExportRows.filter(r => r.checked);
     if (checkedRows.length === 0) { alert("कृपया एकमुष्ट प्रिन्ट गर्नको लागि पहिले ग्राहकको Check Box मा टिक लगाउनुहोस्।"); return; }
-    let globalStatus = document.getElementById("disconnStatusInput")?.value.trim() || "लाइन काटिएको";
+    let globalStatus = document.getElementById("disconnStatusInput")?.value.trim() || "लाईन काटिएको";
     let typedDate = document.getElementById("disconnDateInput")?.value.trim() || "";
     let fallbackDate = document.getElementById("dueFileDateSelect").value || "";
     let printDate = typedDate || fallbackDate;
@@ -2029,7 +2118,7 @@
       let cellDate = typedDate || r.dateText || fallbackDate;
       return `<tr><td>${idx + 1}</td><td>${r.id}</td><td>${r.scno}</td><td style="text-align:left;">${r.name}</td><td>${r.statusText || globalStatus}</td><td>${r.load}</td><td>${r.singleMonth}</td><td style="text-align:right;">${r.dueAmt.toFixed(2)}</td><td style="text-align:right;">${r.adjAmt.toFixed(2)}</td><td style="text-align:right;">${r.reconnAmt.toFixed(2)}</td><td style="text-align:right;"><b>${r.total.toFixed(2)}</b></td><td><b>${cellDate}</b></td></tr>`;
     }).join("");
-    let html = `<html><head><meta charset="UTF-8"><title>Disconnection Bulk List</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:Arial,sans-serif;margin:0;}.hdr{text-align:center;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px;}.hdr h2,.hdr h3,.hdr h4{margin:2px 0;}.meta-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:8px;padding:6px 8px;background:#f8fafc;border:1px solid #cbd5e1;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #000;padding:5px;text-align:center;}th{background:#e2e8f0;}.sign-footer{display:flex;justify-content:space-between;margin-top:24px;font-size:13px;}</style></head><body><div class="hdr"><h2>नेपाल विधुत प्राधिकरण</h2><h3>धरान वितरण केन्द्र</h3><h4>लाईन काटिने ग्राहकहरूको सूची</h4></div><div class="meta-bar"><span><b>Area:</b> ${areaVal} | <b>जम्मा ग्राहक:</b> ${checkedRows.length}</span><span><b>लाईन काट्नेमा खटिने कर्मचारीको नाम:</b> ${selectedStaffName}</span><span><b>मिति:</b> ${printDate}</span></div><table><thead><tr><th>क्र.सं.</th><th>ग्राहक आईडी</th><th>ग्राहक नम्बर</th><th>ग्राहकको नाम</th><th>स्थिति (Status)</th><th>लोड</th><th>बक्यौता महिना</th><th>बक्यौता रकम</th><th>जरिवाना / छुट</th><th>लाइन जडान रकम</th><th>जम्मा रकम</th><th>मिति</th></tr></thead><tbody>${rowsHtml}<tr style="background:#f1f5f9;font-weight:bold;"><td colspan="7" style="text-align:right;">कुल जम्मा (${checkedRows.length} ग्राहक) :</td><td style="text-align:right;">${sumDue.toFixed(2)}</td><td style="text-align:right;">${sumAdj.toFixed(2)}</td><td style="text-align:right;">${sumReconn.toFixed(2)}</td><td style="text-align:right;">${grandTotal.toFixed(2)}</td><td></td></tr></tbody></table><div class="sign-footer"><div><b>तयार गर्ने:</b> .......................</div><div><b>सिफारिस गर्ने:</b> .......................</div><div><b>स्वीकृत दिने/गर्ने:</b> .......................</div></div></body></html>`;
+    let html = `<html><head><meta charset="UTF-8"><title>Disconnection Bulk List</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:Arial,sans-serif;margin:0;}.hdr{text-align:center;margin-bottom:10px;border-bottom:2px solid #000;padding-bottom:6px;}.hdr h2,.hdr h3,.hdr h4{margin:2px 0;}.meta-bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin-bottom:8px;padding:6px 8px;background:#f8fafc;border:1px solid #cbd5e1;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #000;padding:5px;text-align:center;}th{background:#e2e8f0;}.sign-footer{display:flex;justify-content:space-between;margin-top:24px;font-size:13px;}</style></head><body><div class="hdr"><h2>नेपाल विधुत प्राधिकरण</h2><h3>धरान वितरण केन्द्र</h3><h4>लाईन काटिने ग्राहकहरूको सूची</h4></div><div class="meta-bar"><span><b>Area:</b> ${areaVal} | <b>जम्मा ग्राहक:</b> ${checkedRows.length}</span><span><b>लाईन काट्नेमा खटिने कर्मचारीको नाम:</b> ${selectedStaffName}</span><span><b>मिति:</b> ${printDate}</span></div><table><thead><tr><th>क्र.सं.</th><th>ग्राहक आईडी</th><th>ग्राहक नम्बर</th><th>ग्राहकको नाम</th><th>स्थिति (Status)</th><th>लोड</th><th>बक्यौता महिना</th><th>बक्यौता रकम</th><th>जरिवाना / छुट</th><th>लाईन जडान रकम</th><th>जम्मा रकम</th><th>मिति</th></tr></thead><tbody>${rowsHtml}<tr style="background:#f1f5f9;font-weight:bold;"><td colspan="7" style="text-align:right;">कुल जम्मा (${checkedRows.length} ग्राहक) :</td><td style="text-align:right;">${sumDue.toFixed(2)}</td><td style="text-align:right;">${sumAdj.toFixed(2)}</td><td style="text-align:right;">${sumReconn.toFixed(2)}</td><td style="text-align:right;">${grandTotal.toFixed(2)}</td><td></td></tr></tbody></table><div class="sign-footer"><div><b>तयार गर्ने:</b> .......................</div><div><b>सिफारिस गर्ने:</b> .......................</div><div><b>स्वीकृत दिने/गर्ने:</b> .......................</div></div></body></html>`;
     const w = window.open("", "_blank"); w.document.write(html); w.document.close(); w.focus(); setTimeout(() => w.print(), 250);
   }
 
@@ -2130,7 +2219,7 @@
 
   function renderPaymentBatchTable() {
     let html = ["<div class='table-box'><div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;'><h3 style='margin:0; color:var(--primary);'>💳 Payment Consumer List (जम्मा ग्राहक: " + paymentBatchList.length + ")</h3><div class='no-print' style='display:flex; gap:6px;'><button type='button' class='btn-print' onclick='window.print()'>🖨️ Print</button><button type='button' class='btn-clear' onclick='clearPaymentBatch()'>🗑️ Clear List</button></div></div>"];
-    if (paymentBatchList.length === 0) { html.push("<p>कुनै विवरण भेटिएन।</p></div>"); document.getElementById("output").innerHTML = html.join(""); return; }
+    if (paymentBatchList.length === 0) { html.push("<p>कुनै विवरण भेटिएन। SCNO,ID पुन:चेक गर्नुहाेस्। कारण याे पनि हुन सक्छ ग्राहक ला‍.का.,कालाेपाटीमा रहेकाे ।</p></div>"); document.getElementById("output").innerHTML = html.join(""); return; }
     html.push("<table><tr><th>S.N.</th><th>FILE DATE</th><th>SCNO</th><th>ID</th><th>NAME</th><th>LOAD</th><th>DUE MONTH</th><th class='num'>DUE AMT</th><th class='num'>FINE / REBATE</th><th class='num'>TOTAL AMOUNT</th><th class='no-print' style='text-align:center;'>हटाउनुहोस्</th></tr>");
     let sumDue = 0, sumAdj = 0, grandTotal = 0;
     paymentBatchList.forEach((row, idx) => {
@@ -2159,25 +2248,263 @@
   function removePaymentBatchRow(idx) { paymentBatchList.splice(idx, 1); if (paymentBatchList.length === 0) document.getElementById("output").innerHTML = ""; else renderPaymentBatchTable(); }
   function clearPaymentBatch() { paymentBatchList = []; document.getElementById("output").innerHTML = ""; }
 
+  function histFindColIndex(headers, names) {
+    if (!headers || !headers.length) return -1;
+    const lowered = headers.map(h => String(h || "").trim().toLowerCase().replace(/[\s._-]+/g, ""));
+    for (const n of names) {
+      const key = n.toLowerCase().replace(/[\s._-]+/g, "");
+      const idx = lowered.indexOf(key);
+      if (idx >= 0) return idx;
+    }
+    return -1;
+  }
+
+  function histGetVal(cols, headers, names, fallbackIdx) {
+    const idx = histFindColIndex(headers, names);
+    if (idx >= 0 && cols[idx] !== undefined && String(cols[idx]).trim() !== "") {
+      return String(cols[idx]).trim();
+    }
+    if (fallbackIdx !== undefined && fallbackIdx >= 0 && cols[fallbackIdx] !== undefined) {
+      return String(cols[fallbackIdx]).trim();
+    }
+    return "";
+  }
+
+  function histFormatUnitAndStatus(prevVal, currVal, directUnitVal) {
+    let unitNum = NaN;
+    if (directUnitVal !== undefined && directUnitVal !== "") {
+      unitNum = parseFloat(String(directUnitVal).replace(/,/g, ""));
+    }
+    if (isNaN(unitNum)) {
+      const p = parseFloat(String(prevVal || "").replace(/,/g, ""));
+      const c = parseFloat(String(currVal || "").replace(/,/g, ""));
+      if (!isNaN(p) && !isNaN(c)) unitNum = c - p;
+    }
+    if (isNaN(unitNum)) return { unitText: "0", statusText: "", unitNum: 0 };
+    const cleanUnit = Number.isInteger(unitNum) ? String(unitNum) : unitNum.toFixed(2);
+    if (unitNum === 0) return { unitText: "0", statusText: "", unitNum: 0 };
+    return { unitText: cleanUnit, statusText: "Normal", unitNum: unitNum };
+  }
+
+  function histLivePairIdScno(source) {
+    const idEl = document.getElementById("idSearch");
+    const scnoEl = document.getElementById("scnoSearch");
+    if (!idEl || !scnoEl) return;
+    const idVal = idEl.value.trim().toLowerCase();
+    const scnoVal = scnoEl.value.trim().toLowerCase();
+
+    const pool = (mode === "payment") ? paymentRecords : historyRecords;
+    const isPay = (mode === "payment");
+
+    for (let i = pool.length - 1; i >= 0; i--) {
+      const r = pool[i].cols || [];
+      const rId = String((isPay ? r[1] : r[0]) || "").trim();
+      const rScno = String((isPay ? r[0] : r[1]) || "").trim();
+
+      if (source === "id" && idVal && rId.toLowerCase() === idVal && rScno) {
+        scnoEl.value = rScno;
+        return;
+      }
+      if (source === "scno" && scnoVal && rScno.toLowerCase() === scnoVal && rId) {
+        idEl.value = rId;
+        return;
+      }
+    }
+  }
+
+  function histAutoFillIdScno(idVal, scnoVal, records, isPay) {
+    const idInput = document.getElementById("idSearch");
+    const scnoInput = document.getElementById("scnoSearch");
+    if (!idInput || !scnoInput || !records || !records.length) return;
+
+    const cleanId = String(idVal || "").trim().toLowerCase();
+    const cleanScno = String(scnoVal || "").trim().toLowerCase();
+
+    for (let i = records.length - 1; i >= 0; i--) {
+      const r = records[i].cols || [];
+      const rId = String((isPay ? r[1] : r[0]) || "").trim();
+      const rScno = String((isPay ? r[0] : r[1]) || "").trim();
+
+      if (cleanId && !cleanScno && rId.toLowerCase() === cleanId && rScno) {
+        scnoInput.value = rScno;
+        return;
+      }
+      if (cleanScno && !cleanId && rScno.toLowerCase() === cleanScno && rId) {
+        idInput.value = rId;
+        return;
+      }
+    }
+  }
+
+  function printHistoryOutput() {
+    const outEl = document.getElementById("output");
+    if (!outEl || !outEl.innerHTML.trim()) return;
+    const html = `<html><head><meta charset="UTF-8"><title>Consumer History</title><style>
+      @page { size: A4 landscape; margin: 8mm; }
+      body { font-family: 'Courier New', Courier, monospace; color: #111; margin: 0; }
+      .hist-toolbar { display: none; }
+      .hist-detail-sheet { border: 1px solid #cbd5e1; padding: 10px 12px; margin-bottom: 12px; page-break-inside: avoid; }
+      .hist-office-banner { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 10px; }
+      .hist-office-logo { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+      .hist-office-title { flex: 1; text-align: center; line-height: 1.4; }
+      .hist-top-info { display: grid; grid-template-columns: 2.1fr 1.2fr 1.2fr 1.2fr; gap: 6px 12px; margin-bottom: 10px; font-size: 12px; }
+      .h-lbl { font-family: Arial, sans-serif; font-weight: 700; font-size: 11px; }
+      .hist-photo-table { width: 100%; border-collapse: collapse; font-size: 10px; table-layout: fixed; }
+      .hist-photo-table th { background: #dbeafe; color: #0f172a; padding: 4px 3px; text-align: right; font-family: Arial, sans-serif; }
+      .hist-photo-table td { padding: 3px 3px; text-align: right; }
+      .hist-photo-table th:first-child, .hist-photo-table th:nth-child(2), .hist-photo-table th:last-child,
+      .hist-photo-table td:first-child, .hist-photo-table td:nth-child(2), .hist-photo-table td.st-col { text-align: left; }
+    </style></head><body>${outEl.innerHTML}</body></html>`;
+    const w = window.open("", "_blank");
+    w.document.write(html);
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 250);
+  }
+
   function searchData() {
-    let idVal = document.getElementById("idSearch").value.trim(), scnoVal = document.getElementById("scnoSearch").value.trim().toLowerCase(), selectedDate = document.getElementById("searchFileDateSelect").value;
-    if (!idVal && !scnoVal) { document.getElementById("output").innerHTML = "<div class='table-box'><p>कृपया ID वा SCNO लेखेर Search बटन थिच्नुहोस्।</p></div>"; return; }
-    if (mode === "payment") { paymentBatchList = findGroupedPaymentConsumers(idVal, scnoVal, selectedDate); renderPaymentBatchTable(); return; }
+    let idVal = document.getElementById("idSearch").value.trim();
+    let scnoVal = document.getElementById("scnoSearch").value.trim().toLowerCase();
+    let selectedDate = document.getElementById("searchFileDateSelect").value;
+
+    if (!idVal && !scnoVal) {
+      document.getElementById("output").innerHTML = "<div class='table-box'><p>कृपया ID वा SCNO लेखेर Search बटन थिच्नुहोस्।</p></div>";
+      return;
+    }
+
+    if (mode === "payment") {
+      histAutoFillIdScno(idVal, scnoVal, paymentRecords, true);
+      idVal = document.getElementById("idSearch").value.trim();
+      scnoVal = document.getElementById("scnoSearch").value.trim().toLowerCase();
+      paymentBatchList = findGroupedPaymentConsumers(idVal, scnoVal, selectedDate);
+      renderPaymentBatchTable();
+      return;
+    }
+
     let html = [], matchCount = 0;
     if (mode === "history") {
+      histAutoFillIdScno(idVal, scnoVal, historyRecords, false);
+      idVal = document.getElementById("idSearch").value.trim();
+      scnoVal = document.getElementById("scnoSearch").value.trim().toLowerCase();
+
+      let consumerGroups = new Map();
       for (let i = 0; i < historyRecords.length; i++) {
         let item = historyRecords[i];
         if (selectedDate && item.fileDate !== selectedDate) continue;
-        let r = item.cols, id = r[0]?.trim(), scno = r[1]?.trim().toLowerCase();
+        let r = item.cols, id = (r[0] || "").trim(), scno = (r[1] || "").trim().toLowerCase();
         if ((idVal && id === idVal) || (scnoVal && scno === scnoVal)) {
           matchCount++;
-          let tailInfo = extractPhoneAndTrailingCols(r, item.headers || historyHeaders);
-          html.push("<div class='hist-card'><div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;'><h3 style='margin:0; color:var(--primary);'>" + (r[2] || "") + "</h3><span class='badge-date'>RDG File Date: " + item.fileDate + "</span></div><div class='card-grid'><div class='card-item'><b>ID:</b> " + (r[0] || "-") + "</div><div class='card-item'><b>SCNO:</b> " + (r[1] || "-") + "</div><div class='card-item'><b>Present Rdg:</b> " + (r[3] || "-") + "</div><div class='card-item'><b>Prev Rdg:</b> " + (r[4] || "-") + "</div><div class='card-item'><b>Rdg Year / Month:</b> " + (r[5] || "-") + " / " + (r[6] || "-") + "</div><div class='card-item'><b>Category:</b> " + (r[9] || "-") + "</div><div class='card-item'><b>Meter No:</b> " + (r[16] || "-") + "</div><div class='card-item'><b>Load:</b> " + (r[13] || "-") + "</div>");
-          tailInfo.extras.forEach(ex => html.push("<div class='card-item'><b>" + ex.label + ":</b> " + ex.value + "</div>"));
-          html.push("<div class='card-item highlight-phone' style='grid-column: 2 / -1;'><b>📞 Phone / Mobile No:</b> " + tailInfo.phone + "</div></div></div>");
+          let key = (scno || "") + "|" + (id || "");
+          if (!consumerGroups.has(key)) consumerGroups.set(key, []);
+          consumerGroups.get(key).push(item);
         }
       }
-      if (matchCount === 0) html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन।</p></div>"];
+
+      if (matchCount === 0) {
+        html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन।</p></div>"];
+      } else {
+        html.push("<div class='hist-toolbar no-print'><button type='button' class='btn-print' onclick='printHistoryOutput()'>🖨️ Print History</button></div>");
+        consumerGroups.forEach(items => {
+          const latestItem = items[items.length - 1];
+          const lr = latestItem.cols;
+          const lHeaders = latestItem.headers || historyHeaders;
+          const tailInfo = extractPhoneAndTrailingCols(lr, lHeaders);
+          const categoryVal = (lr[9] || "").trim();
+          const hasTodHeader = lHeaders.some(h => /demand\s*1|prev\s*1|curr\s*1|units\s*1/i.test(String(h || "")));
+          const isTod = categoryVal.toUpperCase().includes("TOD") || hasTodHeader;
+
+          html.push("<div class='hist-detail-sheet'>");
+          html.push("<div class='hist-office-banner'><img src='nea.png' class='hist-office-logo' onerror=\"this.src='resil.png'; this.onerror=null;\"><div class='hist-office-title'><div class='o-main'>DHARAN DISTRIBUTION CENTRE</div><div class='o-sub'>DHARAN DISTRIBUTION CENTRE ,DHARAN</div><div class='o-ph'>Phone : 025-538940</div></div></div>");
+          html.push("<div class='hist-top-info'>");
+          html.push("<div><div class='h-lbl'>Consumer Name</div><div class='h-val'>" + (lr[2] || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'>Consumer ID</div><div class='h-val'>" + (lr[0] || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'>Consumer No</div><div class='h-val'>" + (lr[1] || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'>Meter No</div><div class='h-val'>" + (lr[16] || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'>Category</div><div class='h-val'>" + (categoryVal || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'></div><div class='h-val'></div></div>");
+          html.push("<div><div class='h-lbl'>Load</div><div class='h-val'>" + (lr[13] || "-") + "</div></div>");
+          html.push("<div><div class='h-lbl'>Phone No</div><div class='h-val'>" + (tailInfo.phone || "-") + "</div></div>");
+          html.push("</div>");
+          html.push("<div class='hist-table-wrap'>");
+
+          if (isTod) {
+            html.push("<table class='hist-photo-table tod-table'><thead><tr><th>Year</th><th>Month</th><th>Demand1</th><th>Prev1</th><th>Curr1</th><th>Units1</th><th>Demand2</th><th>Prev2</th><th>Curr2</th><th>Units2</th><th>Demand3</th><th>Prev3</th><th>Curr3</th><th>Units3</th><th>Total Units</th><th>Status</th></tr></thead><tbody>");
+
+            const ymMap = new Map();
+            items.forEach(it => {
+              const r = it.cols, hdr = it.headers || historyHeaders;
+              const yr = histGetVal(r, hdr, ["YEAR", "RDG_YEAR", "RDGYEAR"], 5);
+              const mo = histGetVal(r, hdr, ["MONTH", "RDG_MONTH", "RDGMONTH"], 6);
+              const ymKey = yr + "|" + mo;
+              if (!ymMap.has(ymKey)) ymMap.set(ymKey, { yr, mo, P: {}, N: {}, O: {}, totRaw: "" });
+              const grp = ymMap.get(ymKey);
+
+              // Column M (index 12): P = पहिलो (T1), N = दोस्रो (T2), O = तेस्रो (T3)
+              const mCode = String(r[12] || "").trim().toUpperCase();
+              const prevRdg = histGetVal(r, hdr, ["PREV_RDG", "PREVIOUS_READING", "PREV", "PREV1"], 4);
+              const currRdg = histGetVal(r, hdr, ["PRESENT_RDG", "PRES_READING", "PRES", "CURR", "CURR1"], 3);
+              const demVal = histGetVal(r, hdr, ["DEMAND", "RDG_DEMAND", "MAX_DEMAND", "KVA", "DEMAND1"]);
+              const unitVal = histGetVal(r, hdr, ["UNITS", "UNIT", "UNITS1"]);
+              const totRaw = histGetVal(r, hdr, ["TOTAL_UNITS", "TOTALUNITS", "TOTAL_UNIT", "TOTAL"]);
+              if (totRaw) grp.totRaw = totRaw;
+
+              if (mCode === "P" || mCode === "N" || mCode === "O") {
+                grp[mCode] = { demand: demVal, prev: prevRdg, curr: currRdg, unit: unitVal };
+              } else {
+                const d1 = histGetVal(r, hdr, ["DEMAND1", "DEMAND_1", "T1_DEMAND"]);
+                const p1 = histGetVal(r, hdr, ["PREV1", "PREV_1", "PREV_RDG1", "T1_PREV"]);
+                const c1 = histGetVal(r, hdr, ["CURR1", "CURR_1", "PRES1", "PRESENT_RDG1", "T1_CURR"]);
+                const u1 = histGetVal(r, hdr, ["UNITS1", "UNIT1", "UNITS_1", "T1_UNIT"]);
+                if (d1 || p1 || c1 || u1) grp.P = { demand: d1, prev: p1, curr: c1, unit: u1 };
+
+                const d2 = histGetVal(r, hdr, ["DEMAND2", "DEMAND_2", "T2_DEMAND"]);
+                const p2 = histGetVal(r, hdr, ["PREV2", "PREV_2", "PREV_RDG2", "T2_PREV"]);
+                const c2 = histGetVal(r, hdr, ["CURR2", "CURR_2", "PRES2", "PRESENT_RDG2", "T2_CURR"]);
+                const u2 = histGetVal(r, hdr, ["UNITS2", "UNIT2", "UNITS_2", "T2_UNIT"]);
+                if (d2 || p2 || c2 || u2) grp.N = { demand: d2, prev: p2, curr: c2, unit: u2 };
+
+                const d3 = histGetVal(r, hdr, ["DEMAND3", "DEMAND_3", "T3_DEMAND"]);
+                const p3 = histGetVal(r, hdr, ["PREV3", "PREV_3", "PREV_RDG3", "T3_PREV"]);
+                const c3 = histGetVal(r, hdr, ["CURR3", "CURR_3", "PRES3", "PRESENT_RDG3", "T3_CURR"]);
+                const u3 = histGetVal(r, hdr, ["UNITS3", "UNIT3", "UNITS_3", "T3_UNIT"]);
+                if (d3 || p3 || c3 || u3) grp.O = { demand: d3, prev: p3, curr: c3, unit: u3 };
+              }
+            });
+
+            ymMap.forEach(grp => {
+              // क्रमसः P -> 1st, N -> 2nd, O -> 3rd
+              const s1 = grp.P || {}, s2 = grp.N || {}, s3 = grp.O || {};
+              const u1Obj = histFormatUnitAndStatus(s1.prev, s1.curr, s1.unit);
+              const u2Obj = histFormatUnitAndStatus(s2.prev, s2.curr, s2.unit);
+              const u3Obj = histFormatUnitAndStatus(s3.prev, s3.curr, s3.unit);
+
+              let totalNum = parseFloat(String(grp.totRaw || "").replace(/,/g, ""));
+              if (isNaN(totalNum)) totalNum = (u1Obj.unitNum || 0) + (u2Obj.unitNum || 0) + (u3Obj.unitNum || 0);
+              const totalText = Number.isInteger(totalNum) ? String(totalNum) : totalNum.toFixed(2);
+              const statusText = totalNum === 0 ? "" : "Normal";
+
+              html.push("<tr><td>" + grp.yr + "</td><td>" + grp.mo + "</td><td>" + (s1.demand || "") + "</td><td>" + (s1.prev || "") + "</td><td>" + (s1.curr || "") + "</td><td>" + u1Obj.unitText + "</td><td>" + (s2.demand || "") + "</td><td>" + (s2.prev || "") + "</td><td>" + (s2.curr || "") + "</td><td>" + u2Obj.unitText + "</td><td>" + (s3.demand || "") + "</td><td>" + (s3.prev || "") + "</td><td>" + (s3.curr || "") + "</td><td>" + u3Obj.unitText + "</td><td>" + totalText + "</td><td class='st-col'>" + statusText + "</td></tr>");
+            });
+            html.push("</tbody></table>");
+          } else {
+            html.push("<table class='hist-photo-table'><thead><tr><th>Year</th><th>Month</th><th>Prev. Reading</th><th>Pres. Reading</th><th>Units</th><th>Status</th></tr></thead><tbody>");
+            items.forEach(it => {
+              const r = it.cols, hdr = it.headers || historyHeaders;
+              const yr = histGetVal(r, hdr, ["YEAR", "RDG_YEAR", "RDGYEAR"], 5);
+              const mo = histGetVal(r, hdr, ["MONTH", "RDG_MONTH", "RDGMONTH"], 6);
+              const prevRdg = histGetVal(r, hdr, ["PREV_RDG", "PREVIOUS_READING", "PREV"], 4);
+              const presRdg = histGetVal(r, hdr, ["PRESENT_RDG", "PRES_READING", "PRES", "CURR"], 3);
+              const directUnit = histGetVal(r, hdr, ["UNITS", "UNIT"]);
+              const uObj = histFormatUnitAndStatus(prevRdg, presRdg, directUnit);
+
+              html.push("<tr><td>" + yr + "</td><td>" + mo + "</td><td>" + prevRdg + "</td><td>" + presRdg + "</td><td>" + uObj.unitText + "</td><td class='st-col'>" + uObj.statusText + "</td></tr>");
+            });
+            html.push("</tbody></table>");
+          }
+
+          html.push("</div></div>");
+        });
+      }
     }
     document.getElementById("output").innerHTML = html.join("");
   }
@@ -2238,9 +2565,7 @@
 
   function togglePendingList() { let box = document.getElementById("pendingListBox"); box.style.display = (box.style.display === "none") ? "block" : "none"; }
 
-  /* =========================================================================
-     REASEALING REPORT (Admin PIN Delete: 1234s)
-     ========================================================================= */
+ 
   const RS_GS_URL = "https://script.google.com/macros/s/AKfycbzspiKl39NHEixfiYUzYcGEG7ILI9cO475MAG7FBW_qTuJe_WIJ-2YHlBeuX1mKU1MnYw/exec";
   const RS_CACHE_KEY = "resealingOfflineData";
   const RS_PENDING_KEY = "resealingPendingSync";
@@ -2503,7 +2828,7 @@
       q.push(delPayload);
       rsSavePendingQueue(q);
       document.getElementById("rsMessage").style.color = "#b45309";
-      document.getElementById("rsMessage").innerText = "⚠️ Offline Pending मा delete थपियो।";
+      document.getElementById("rsMessage").innerText = "⚠️ Offline Pending मा delete";
     }
   }
 
@@ -2563,7 +2888,7 @@
     if (!navigator.onLine) {
       const q = rsGetPendingQueue(); q.push(payload); rsSavePendingQueue(q);
       document.getElementById("rsMessage").style.color = "#b45309";
-      document.getElementById("rsMessage").innerText = "⚠️ Offline मा काम गर्नु भएकाे छ । Network आएपछि Sync मा Click गर्नुहाेला।";
+      document.getElementById("rsMessage").innerText = "⚠️ Offline मा काम गर्नु भएकाे छ । Network आएपछि Sync Offline मा Click गर्नुहाेला।";
     } else {
       try {
         await rsPostToSheet(payload);
@@ -2596,9 +2921,9 @@
     rsSavePendingQueue(remaining);
     if (remaining.length === 0) {
       document.getElementById("rsMessage").style.color = "green";
-      document.getElementById("rsMessage").innerText = "✅ Successful — सबै Offline डेटा CSV Drive मा सेभ भयो।";
+      document.getElementById("rsMessage").innerText = "✅ Successful — सबै Offline डेटा सेभ भयो।";
       setTimeout(() => { rsLoadData(); }, 1200);
-      if (!isAuto) alert("Successful! Offline डेटा CSV मा सेभ भयो।");
+      if (!isAuto) alert("Successful! Offline डेटा  सेभ भयो।");
     }
   }
 
