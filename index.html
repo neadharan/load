@@ -2219,7 +2219,7 @@
 
   function renderPaymentBatchTable() {
     let html = ["<div class='table-box'><div style='display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;'><h3 style='margin:0; color:var(--primary);'>💳 Payment Consumer List (जम्मा ग्राहक: " + paymentBatchList.length + ")</h3><div class='no-print' style='display:flex; gap:6px;'><button type='button' class='btn-print' onclick='window.print()'>🖨️ Print</button><button type='button' class='btn-clear' onclick='clearPaymentBatch()'>🗑️ Clear List</button></div></div>"];
-    if (paymentBatchList.length === 0) { html.push("<p>कुनै विवरण भेटिएन। SCNO,ID पुन:चेक गर्नुहाेस्। कारण याे पनि हुन सक्छ ग्राहक ला‍.का.,कालाेपाटीमा रहेकाे ।</p></div>"); document.getElementById("output").innerHTML = html.join(""); return; }
+    if (paymentBatchList.length === 0) { html.push("<p>कुनै विवरण भेटिएन। SCNO,ID पुन:चेक गर्नुहाेस्। कारण याे पनि हुन सक्छ ग्राहक नयाँ भएर पहिलो रिडिङ्ग हुन बाकी ,ला‍.का. वा कालाेपाटीमा रहेकाे ।</p></div>"); document.getElementById("output").innerHTML = html.join(""); return; }
     html.push("<table><tr><th>S.N.</th><th>FILE DATE</th><th>SCNO</th><th>ID</th><th>NAME</th><th>LOAD</th><th>DUE MONTH</th><th class='num'>DUE AMT</th><th class='num'>FINE / REBATE</th><th class='num'>TOTAL AMOUNT</th><th class='no-print' style='text-align:center;'>हटाउनुहोस्</th></tr>");
     let sumDue = 0, sumAdj = 0, grandTotal = 0;
     paymentBatchList.forEach((row, idx) => {
@@ -2237,7 +2237,7 @@
     let idVal = document.getElementById("idSearch").value.trim(), scnoVal = document.getElementById("scnoSearch").value.trim().toLowerCase(), selectedDate = document.getElementById("searchFileDateSelect").value;
     if (!idVal && !scnoVal) { alert("कृपया Add गर्नको लागि पहिले ID वा SCNO लेख्नुहोस्।"); return; }
     let found = findGroupedPaymentConsumers(idVal, scnoVal, selectedDate);
-    if (found.length === 0) { alert("उक्त ID वा SCNO को Payment विवरण भेटिएन।"); return; }
+    if (found.length === 0) { alert("उक्त ग्राहकको कुनै विवरण भेटिएन। SCNO,ID पुन:चेक गर्नुहाेस्। कारण याे पनि हुन सक्छ ग्राहक नयाँ भएर पहिलो रिडिङ्ग हुन बाकी ,ला‍.का. वा कालाेपाटीमा रहेकाे।"); return; }
     let addedAny = false;
     found.forEach(item => { if (!paymentBatchList.some(x => x.key === item.key)) { paymentBatchList.push(item); addedAny = true; } });
     if (!addedAny) alert("यो ग्राहक पहिले नै सूचीमा Add भइसकेको छ!");
@@ -2401,7 +2401,7 @@
       }
 
       if (matchCount === 0) {
-        html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन।</p></div>"];
+        html = ["<div class='table-box'><p>कुनै History विवरण भेटिएन। SCNO,ID पुन:चेक गर्नुहाेस्। कारण याे पनि हुन सक्छ ग्राहक नयाँ भएर पहिलो रिडिङ्ग हुन बाकी ,ला‍.का. वा कालाेपाटीमा रहेकाे ।</p></div>"];
       } else {
         html.push("<div class='hist-toolbar no-print'><button type='button' class='btn-print' onclick='printHistoryOutput()'>🖨️ Print History</button></div>");
         consumerGroups.forEach(items => {
@@ -2439,7 +2439,7 @@
               if (!ymMap.has(ymKey)) ymMap.set(ymKey, { yr, mo, P: {}, N: {}, O: {}, totRaw: "" });
               const grp = ymMap.get(ymKey);
 
-              // Column M (index 12): P = पहिलो (T1), N = दोस्रो (T2), O = तेस्रो (T3)
+              
               const mCode = String(r[12] || "").trim().toUpperCase();
               const prevRdg = histGetVal(r, hdr, ["PREV_RDG", "PREVIOUS_READING", "PREV", "PREV1"], 4);
               const currRdg = histGetVal(r, hdr, ["PRESENT_RDG", "PRES_READING", "PRES", "CURR", "CURR1"], 3);
@@ -2472,7 +2472,7 @@
             });
 
             ymMap.forEach(grp => {
-              // क्रमसः P -> 1st, N -> 2nd, O -> 3rd
+              
               const s1 = grp.P || {}, s2 = grp.N || {}, s3 = grp.O || {};
               const u1Obj = histFormatUnitAndStatus(s1.prev, s1.curr, s1.unit);
               const u2Obj = histFormatUnitAndStatus(s2.prev, s2.curr, s2.unit);
